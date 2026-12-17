@@ -21,8 +21,7 @@ import argparse
 import random
 import time
 
-# https://github.com/mpdavis/python-jose
-from jose import jwt
+import jwt
 
 
 def main():
@@ -109,7 +108,7 @@ def main():
 
     if "cdnistt" in config.keys():
         if args.cdniets:
-            claimset["cdniets"] = arg.cdniets[0]
+            claimset["cdniets"] = args.cdniets[0]
 
     # specific key overrides
     if args.alg:
@@ -122,9 +121,8 @@ def main():
         key["k"] = args.k[0]
 
     print(claimset)
-    print(key)
 
-    Token = jwt.encode(claimset, key, algorithm=key["alg"])
+    Token = jwt.encode(claimset, jwt.PyJWK.from_dict(key), algorithm=key["alg"])
 
     print("Signed URL: " + args.uri + "?URISigningPackage=" + Token)
 

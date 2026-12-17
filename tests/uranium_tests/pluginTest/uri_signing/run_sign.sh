@@ -78,11 +78,8 @@ echo "cannot find uri_signer.py" 1>&2
 exit 1
 }
 
-# check for python-jose module
-pip list | grep python-jose > /dev/null
-status=$?
-if [[ "$status" != 0 ]] ; then
-    echo "cannot find python-jose" 1>&2
+if ! python3 -c 'from jwt import PyJWK, encode' ; then
+    echo "cannot find PyJWT" 1>&2
     exit 1
 fi
 

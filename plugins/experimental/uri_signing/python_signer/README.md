@@ -12,7 +12,7 @@ Please note that this script is provided as a very simple example of how to impl
 Requirements
 ------
 
-[python-jose](https://pypi.org/project/python-jose/) library must be installed (pip install python-jose).
+Install [PyJWT](https://pypi.org/project/PyJWT/) with its cryptography support using `pip install "PyJWT[crypto]>=2.15.1"`.
 
 Config
 ------

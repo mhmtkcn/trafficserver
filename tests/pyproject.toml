@@ -41,7 +41,7 @@ dependencies = [
     "microserver>=1.0.8",
 
     "jsonschema",
-    "python-jose",
+    "PyJWT[crypto]>=2.15.1",
     "pyyaml",
 
     # Pytest schedules the full Uranium test inventory. xdist gives each worker
